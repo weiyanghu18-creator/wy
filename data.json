@@ -1,0 +1,97 @@
+{
+  "project": {
+    "name": "COURTSIDE",
+    "description": "系籃訓練管理網站",
+    "language": "zh-Hant",
+    "version": "1.0.0"
+  },
+  "team": {
+    "name": "系籃",
+    "season": "2026",
+    "motto": "PLAY AS ONE."
+  },
+  "players": [
+    {
+      "name": "林子翔",
+      "number": 3,
+      "position": "後衛"
+    },
+    {
+      "name": "陳冠宇",
+      "number": 7,
+      "position": "得分後衛"
+    },
+    {
+      "name": "黃柏翰",
+      "number": 11,
+      "position": "小前鋒"
+    },
+    {
+      "name": "張家豪",
+      "number": 15,
+      "position": "大前鋒"
+    },
+    {
+      "name": "吳承恩",
+      "number": 21,
+      "position": "中鋒"
+    },
+    {
+      "name": "李昱廷",
+      "number": 23,
+      "position": "得分後衛"
+    }
+  ],
+  "sessions": [
+    {
+      "name": "基本功與投籃訓練",
+      "date": "2026-12-10",
+      "time": "18:30-20:30",
+      "venue": "室內球場 A"
+    },
+    {
+      "name": "快攻轉換與團隊防守",
+      "date": "2026-12-12",
+      "time": "19:00-21:00",
+      "venue": "室內球場 B"
+    },
+    {
+      "name": "分組對抗賽",
+      "date": "2026-12-14",
+      "time": "14:00-16:30",
+      "venue": "綜合球場"
+    }
+  ],
+  "drills": [
+    {
+      "name": "動態熱身與基本運球",
+      "duration_minutes": 15,
+      "category": "個人技巧"
+    },
+    {
+      "name": "定點投籃與接球出手",
+      "duration_minutes": 25,
+      "category": "投籃"
+    },
+    {
+      "name": "切入終結訓練",
+      "duration_minutes": 20,
+      "category": "進攻"
+    },
+    {
+      "name": "一對一防守與滑步",
+      "duration_minutes": 20,
+      "category": "防守"
+    },
+    {
+      "name": "擋拆與團隊輪轉",
+      "duration_minutes": 25,
+      "category": "團隊戰術"
+    },
+    {
+      "name": "折返跑與收操",
+      "duration_minutes": 15,
+      "category": "體能"
+    }
+  ]
+}

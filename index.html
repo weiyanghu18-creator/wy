@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>COURTSIDE｜系籃訓練管理</title>
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--line:#29384f;--text:#edf3fb;--muted:#91a1b8;--orange:#ff8a3d;--green:#5bd6a2;--red:#ff7070;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1b2c45 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans TC",system-ui,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{padding:28px 18px;border-right:1px solid var(--line);background:#0d1726;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px 32px}.logo{width:42px;height:42px;border-radius:13px;background:var(--orange);display:grid;place-items:center;color:#1b1b1b;font-weight:1000;font-size:20px}.brand b{letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+.nav-label{font-size:10px;color:#63758f;letter-spacing:2px;padding:14px 12px 8px}.nav button{width:100%;border:0;background:transparent;color:#9eacc0;text-align:left;padding:13px 14px;border-radius:11px;margin:3px 0;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#1d2b40;color:white}.nav button.active{box-shadow:inset 3px 0 var(--orange)}.nav span{width:20px;text-align:center}
+.side-note{position:absolute;bottom:22px;left:18px;right:18px;background:#17263a;padding:16px;border-radius:14px;color:var(--muted);font-size:12px;line-height:1.7}.side-note strong{color:var(--orange)}
+main{padding:30px clamp(18px,4vw,56px);max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:16px}.eyebrow{color:var(--orange);font-size:11px;letter-spacing:2px;font-weight:800}.topbar h1{font-size:clamp(24px,3vw,34px);margin:5px 0}.sub{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:10px;align-items:center}.date-pill,.user-pill{background:var(--panel);border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:12px;color:#c4d0df}
+.btn{border:0;border-radius:11px;background:var(--orange);color:#1b1b1b;padding:11px 16px;font-weight:800}.btn.secondary{background:#26364d;color:#dce7f4;border:1px solid #34465f}.btn.small{padding:8px 11px;font-size:12px}
+.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(145deg,#17253a,#111c2d);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{font-size:18px}.stat-num{font-size:32px;font-weight:850;margin:12px 0 3px}.stat-foot{font-size:11px;color:var(--muted)}.accent{color:var(--orange)}.green{color:var(--green)}
+.two{grid-template-columns:1.35fr 1fr}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.section-head h2{font-size:17px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.session{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.session:last-child{border:0}.daybox{width:54px;flex-shrink:0;background:#26364d;border-radius:12px;text-align:center;padding:9px 4px}.daybox b{display:block;font-size:19px}.daybox small{color:var(--orange);font-size:10px}.session-info{flex:1}.session-info b{font-size:13px}.session-info small{display:block;color:var(--muted);margin-top:5px;font-size:11px}.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#26364d;color:#c4d3e5}.tag.orange{background:#4a3026;color:#ffb17e}.tag.green{background:#183c36;color:#76e5b6}
+.progress-row{margin:17px 0}.progress-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}.progress-label span:last-child{color:var(--muted)}.bar{height:7px;background:#29384d;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ffc17a);border-radius:9px}
+.activity{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.activity:last-child{border:0}.activity-icon{width:32px;height:32px;border-radius:10px;background:#26364d;display:grid;place-items:center}.activity small{display:block;color:var(--muted);margin-top:4px}
+.page{display:none}.page.active{display:block}.panel-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.drill-card h3{margin:8px 0;font-size:15px}.drill-card p{color:var(--muted);font-size:12px;line-height:1.7}.drill-meta{display:flex;gap:7px;flex-wrap:wrap}.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.player{display:flex;align-items:center;gap:12px;background:#19283c;border:1px solid var(--line);padding:13px;border-radius:14px}.avatar{width:40px;height:40px;border-radius:12px;background:#33445e;display:grid;place-items:center;font-weight:800;color:#ffb17e}.player small{display:block;color:var(--muted);margin-top:4px}.form-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.field{background:#0f1a2a;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;min-width:0}.field::placeholder{color:#71839c}.field.grow{flex:1}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}.empty{color:var(--muted);text-align:center;padding:28px}
+.modal{display:none;position:fixed;inset:0;background:#050a12cc;z-index:5;place-items:center;padding:20px}.modal.show{display:grid}.modal-box{width:min(500px,100%);background:#17253a;border:1px solid var(--line);border-radius:18px;padding:22px}.modal-box h2{margin-top:0}.modal-box label{display:block;font-size:12px;color:var(--muted);margin:13px 0 6px}.modal-box .field{width:100%}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.toast{position:fixed;bottom:24px;right:24px;background:#183c36;color:#9af0cb;padding:12px 16px;border-radius:12px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}
+@media(max-width:950px){.app{grid-template-columns:1fr}aside{height:auto;position:relative;padding:14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 8px 12px}.nav{display:flex;overflow:auto}.nav-label,.side-note{display:none}.nav button{white-space:nowrap;width:auto;padding:10px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.panel-grid,.roster{grid-template-columns:repeat(2,1fr)}main{padding-top:22px}}
+@media(max-width:560px){.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%;justify-content:space-between}.stats{gap:10px}.card{padding:15px}.stat-num{font-size:26px}.panel-grid,.roster{grid-template-columns:1fr}.date-pill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="logo">C</div><div><b>COURTSIDE</b><small>TEAM TRAINING HUB</small></div></div>
+  <div class="nav-label">TEAM MENU</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span>▦</span>訓練總覽</button>
+    <button data-page="schedule"><span>▣</span>訓練行程</button>
+    <button data-page="drills"><span>◉</span>訓練菜單</button>
+    <button data-page="roster"><span>♟</span>球員名單</button>
+    <button data-page="attendance"><span>✓</span>出席紀錄</button>
+  </nav>
+  <div class="side-note"><strong>PLAY AS ONE.</strong><br>每一次訓練，都是為了在場上更靠近彼此。<br><span style="color:#71839c">COURTSIDE · TEAM FIRST</span></div>
+</aside>
+<main>
+<header class="topbar">
+ <div><div class="eyebrow">TEAM MANAGEMENT / 2026 SEASON</div><h1 id="pageTitle">訓練總覽</h1><div class="sub">把每一次練習，變成球場上的默契。</div></div>
+ <div class="top-actions"><div class="date-pill" id="today"></div><div class="user-pill">🏀 系籃管理員</div></div>
+</header>
+
+<section class="page active" id="dashboard">
+ <div class="grid stats">
+  <div class="card"><div class="stat-top">球員人數 <span class="stat-icon">♟</span></div><div class="stat-num" id="statPlayers">18</div><div class="stat-foot">目前登錄球員</div></div>
+  <div class="card"><div class="stat-top">本週訓練 <span class="stat-icon">◷</span></div><div class="stat-num">3<span style="font-size:15px"> 次</span></div><div class="stat-foot">持續累積場上默契</div></div>
+  <div class="card"><div class="stat-top">平均出席率 <span class="stat-icon">✓</span></div><div class="stat-num accent" id="statAttendance">89<span style="font-size:15px">%</span></div><div class="stat-foot">依近期訓練紀錄統計</div></div>
+  <div class="card"><div class="stat-top">本月訓練時數 <span class="stat-icon">⌁</span></div><div class="stat-num">16.5<span style="font-size:15px"> hr</span></div><div class="stat-foot">比上個月多 2.5 小時</div></div>
+ </div>
+ <div class="grid two">
+  <div class="card"><div class="section-head"><div><h2>近期訓練行程</h2><p>UPCOMING SESSIONS</p></div><button class="btn secondary small" onclick="showPage('schedule')">查看全部 →</button></div>
+   <div class="session"><div class="daybox"><small>週三</small><b>10</b></div><div class="session-info"><b>基本功與投籃訓練</b><small>18:30–20:30 · 室內球場 A</small></div><span class="tag orange">即將開始</span></div>
+   <div class="session"><div class="daybox"><small>週五</small><b>12</b></div><div class="session-info"><b>快攻轉換與團隊防守</b><small>19:00–21:00 · 室內球場 B</small></div><span class="tag">例行訓練</span></div>
+   <div class="session"><div class="daybox"><small>週日</small><b>14</b></div><div class="session-info"><b>分組對抗賽</b><small>14:00–16:30 · 綜合球場</small></div><span class="tag green">團隊練習</span></div>
+  </div>
+  <div class="card"><div class="section-head"><div><h2>本週訓練重點</h2><p>WEEKLY FOCUS</p></div><span class="tag orange">WEEK 06</span></div>
+   <div class="progress-row"><div class="progress-label"><b>投籃穩定度</b><span>75%</span></div><div class="bar"><i style="width:75%"></i></div></div>
+   <div class="progress-row"><div class="progress-label"><b>防守輪轉</b><span>60%</span></div><div class="bar"><i style="width:60%"></i></div></div>
+   <div class="progress-row"><div class="progress-label"><b>快攻默契</b><span>85%</span></div><div class="bar"><i style="width:85%"></i></div></div>
+   <div class="progress-row"><div class="progress-label"><b>體能耐力</b><span>68%</span></div><div class="bar"><i style="width:68%"></i></div></div>
+  </div>
+ </div>
+ <div class="grid two" style="margin-top:16px">
+  <div class="card"><div class="section-head"><div><h2>教練提醒</h2><p>COACH'S NOTES</p></div><span class="accent">✦</span></div>
+   <div class="activity"><div class="activity-icon">🎯</div><div><b>出手前先確認腳步</b><small>接球、墊步、出手，建立固定節奏。</small></div></div>
+   <div class="activity"><div class="activity-icon">🛡️</div><div><b>防守溝通要更主動</b><small>掩護換防時大聲提醒，減少防守漏洞。</small></div></div>
+   <div class="activity"><div class="activity-icon">💧</div><div><b>記得補水與收操</b><small>訓練後安排伸展，降低運動傷害風險。</small></div></div>
+  </div>
+  <div class="card"><div class="section-head"><div><h2>最新團隊動態</h2><p>TEAM ACTIVITY</p></div></div>
+   <div id="activityList"><div class="activity"><div class="activity-icon">🏀</div><div>新賽季訓練計畫已建立<small>系統公告 · 今天</small></div></div><div class="activity"><div class="activity-icon">📋</div><div>請球員確認本週可出席時段<small>隊務提醒 · 昨天</small></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="schedule">
+ <div class="card"><div class="section-head"><div><h2>訓練行程管理</h2><p>新增訓練、掌握集合時間與場地</p></div><button class="btn" onclick="openModal('sessionModal')">＋ 新增行程</button></div><div id="sessionList"></div></div>
+</section>
+<section class="page" id="drills">
+ <div class="section-head"><div><h2>訓練菜單</h2><p>依訓練目標安排內容，讓每一組練習都有方向。</p></div></div>
+ <div class="grid panel-grid">
+  <div class="card drill-card"><div class="eyebrow">01 / WARM UP</div><h3>動態熱身與基本運球</h3><p>慢跑、動態伸展，接著進行左右手低運球、變向運球與護球練習。</p><div class="drill-meta"><span class="tag">15 分鐘</span><span class="tag">個人技巧</span></div></div>
+  <div class="card drill-card"><div class="eyebrow">02 / SHOOTING</div><h3>定點投籃與接球出手</h3><p>從近距離開始建立手型，再進行五個位置定點投籃，記錄命中數。</p><div class="drill-meta"><span class="tag">25 分鐘</span><span class="tag">投籃</span></div></div>
+  <div class="card drill-card"><div class="eyebrow">03 / FINISHING</div><h3>切入終結訓練</h3><p>左右手上籃、歐洲步與對抗終結，注意起跳腳步與落地平衡。</p><div class="drill-meta"><span class="tag">20 分鐘</span><span class="tag">進攻</span></div></div>
+  <div class="card drill-card"><div class="eyebrow">04 / DEFENSE</div><h3>一對一防守與滑步</h3><p>練習防守姿勢、側向滑步、延誤持球者，以及被過後的回追補位。</p><div class="drill-meta"><span class="tag">20 分鐘</span><span class="tag">防守</span></div></div>
+  <div class="card drill-card"><div class="eyebrow">05 / TEAM</div><h3>擋拆與團隊輪轉</h3><p>練習持球擋拆閱讀、防守溝通、弱邊協防與輪轉補位。</p><div class="drill-meta"><span class="tag">25 分鐘</span><span class="tag">團隊戰術</span></div></div>
+  <div class="card drill-card"><div class="eyebrow">06 / CONDITIONING</div><h3>折返跑與收操</h3><p>依體能狀況安排短距離折返跑，最後進行慢走、伸展與補水。</p><div class="drill-meta"><span class="tag">15 分鐘</span><span class="tag">體能</span></div></div>
+ </div>
+</section>
+<section class="page" id="roster">
+ <div class="card"><div class="section-head"><div><h2>球員名單</h2><p>管理球員基本資料與場上位置</p></div><button class="btn" onclick="openModal('playerModal')">＋ 新增球員</button></div><div class="roster" id="rosterList"></div></div>
+</section>
+<section class="page" id="attendance">
+ <div class="card"><div class="section-head"><div><h2>出席紀錄</h2><p>記錄每次訓練出席狀況（資料保存在此瀏覽器）</p></div><button class="btn" onclick="openModal('attendanceModal')">＋ 新增紀錄</button></div><div class="table-wrap"><table><thead><tr><th>日期</th><th>訓練項目</th><th>球員</th><th>狀態</th></tr></thead><tbody id="attendanceList"></tbody></table></div></div>
+</section>
+</main>
+</div>
+
+<div class="modal" id="sessionModal"><div class="modal-box"><h2>新增訓練行程</h2><label>訓練名稱</label><input class="field" id="sName" placeholder="例如：投籃與團隊戰術"><label>日期</label><input class="field" id="sDate" type="date"><label>時間與場地</label><input class="field" id="sPlace" placeholder="例如：18:30–20:30 · 室內球場 A"><div class="modal-actions"><button class="btn secondary" onclick="closeModal('sessionModal')">取消</button><button class="btn" onclick="addSession()">儲存行程</button></div></div></div>
+<div class="modal" id="playerModal"><div class="modal-box"><h2>新增球員</h2><label>球員姓名</label><input class="field" id="pName" placeholder="輸入姓名"><label>背號</label><input class="field" id="pNumber" type="number" placeholder="例如：23"><label>場上位置</label><select class="field" id="pPosition"><option>後衛</option><option>得分後衛</option><option>小前鋒</option><option>大前鋒</option><option>中鋒</option></select><div class="modal-actions"><button class="btn secondary" onclick="closeModal('playerModal')">取消</button><button class="btn" onclick="addPlayer()">新增球員</button></div></div></div>
+<div class="modal" id="attendanceModal"><div class="modal-box"><h2>新增出席紀錄</h2><label>日期</label><input class="field" id="aDate" type="date"><label>訓練項目</label><input class="field" id="aName" placeholder="例如：週三例行訓練"><label>球員</label><select class="field" id="aPlayer"></select><label>出席狀態</label><select class="field" id="aStatus"><option>出席</option><option>請假</option><option>缺席</option></select><div class="modal-actions"><button class="btn secondary" onclick="closeModal('attendanceModal')">取消</button><button class="btn" onclick="addAttendance()">儲存紀錄</button></div></div></div>
+<div class="toast" id="toast">已儲存</div>
+<script>
+const today=new Date();document.getElementById('today').textContent=today.toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+const initialPlayers=[
+ {name:'林子翔',number:3,position:'後衛'},{name:'陳冠宇',number:7,position:'得分後衛'},{name:'黃柏翰',number:11,position:'小前鋒'},
+ {name:'張家豪',number:15,position:'大前鋒'},{name:'吳承恩',number:21,position:'中鋒'},{name:'李昱廷',number:23,position:'得分後衛'},
+ {name:'王俊凱',number:5,position:'後衛'},{name:'蔡秉勳',number:9,position:'小前鋒'},{name:'周品皓',number:32,position:'中鋒'}
+];
+const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+let players=load('court_players',initialPlayers);
+let sessions=load('court_sessions',[
+ {name:'基本功與投籃訓練',date:'2026-12-10',place:'18:30–20:30 · 室內球場 A'},
+ {name:'快攻轉換與團隊防守',date:'2026-12-12',place:'19:00–21:00 · 室內球場 B'},
+ {name:'分組對抗賽',date:'2026-12-14',place:'14:00–16:30 · 綜合球場'}
+]);
+let attendance=load('court_attendance',[]);
+function save(){localStorage.setItem('court_players',JSON.stringify(players));localStorage.setItem('court_sessions',JSON.stringify(sessions));localStorage.setItem('court_attendance',JSON.stringify(attendance))}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=({dashboard:'訓練總覽',schedule:'訓練行程',drills:'訓練菜單',roster:'球員名單',attendance:'出席紀錄'})[id];}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function openModal(id){document.getElementById(id).classList.add('show');if(id==='attendanceModal')fillPlayerSelect()}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function notify(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderSessions(){let el=document.getElementById('sessionList');let sorted=[...sessions].sort((a,b)=>a.date.localeCompare(b.date));el.innerHTML=sorted.length?sorted.map((s,i)=>`<div class="session"><div class="daybox"><small>${new Date(s.date+'T00:00:00').toLocaleDateString('zh-TW',{weekday:'short'})}</small><b>${s.date.slice(8)}</b></div><div class="session-info"><b>${esc(s.name)}</b><small>${esc(s.date)} · ${esc(s.place)}</small></div><button class="btn secondary small" onclick="deleteSession(${sessions.indexOf(s)})">刪除</button></div>`).join(''):'<div class="empty">目前沒有行程，新增一場訓練吧！</div>'}
+function addSession(){let name=sName.value.trim(),date=sDate.value,place=sPlace.value.trim();if(!name||!date||!place)return notify('請完整填寫行程資料');sessions.push({name,date,place});save();renderSessions();closeModal('sessionModal');sName.value=sDate.value=sPlace.value='';notify('行程已新增')}
+function deleteSession(i){if(confirm('確定刪除此行程？')){sessions.splice(i,1);save();renderSessions();notify('行程已刪除')}}
+function renderPlayers(){document.getElementById('rosterList').innerHTML=players.map((p,i)=>`<div class="player"><div class="avatar">${esc(p.number)}</div><div style="flex:1"><b>${esc(p.name)}</b><small>#${esc(p.number)} · ${esc(p.position)}</small></div><button class="btn secondary small" onclick="deletePlayer(${i})">移除</button></div>`).join('');document.getElementById('statPlayers').textContent=players.length;fillPlayerSelect()}
+function addPlayer(){let name=pName.value.trim(),number=pNumber.value,position=pPosition.value;if(!name||!number)return notify('請輸入姓名與背號');if(players.some(p=>String(p.number)===String(number)))return notify('這個背號已經有人使用');players.push({name,number,position});save();renderPlayers();closeModal('playerModal');pName.value=pNumber.value='';notify('球員已新增')}
+function deletePlayer(i){if(confirm('確定移除此球員？')){players.splice(i,1);save();renderPlayers();notify('球員已移除')}}
+function fillPlayerSelect(){document.getElementById('aPlayer').innerHTML=players.map(p=>`<option>${esc(p.name)}（#${esc(p.number)}）</option>`).join('')}
+function renderAttendance(){let el=document.getElementById('attendanceList');el.innerHTML=attendance.length?attendance.slice().reverse().map(a=>`<tr><td>${esc(a.date)}</td><td>${esc(a.name)}</td><td>${esc(a.player)}</td><td><span class="tag ${a.status==='出席'?'green':a.status==='缺席'?'orange':''}">${esc(a.status)}</span></td></tr>`).join(''):'<tr><td colspan="4" class="empty">尚無出席紀錄</td></tr>';if(attendance.length){let rate=Math.round(attendance.filter(a=>a.status==='出席').length/attendance.length*100);document.getElementById('statAttendance').innerHTML=rate+'<span style="font-size:15px">%</span>'}}
+function addAttendance(){let date=aDate.value,name=aName.value.trim(),player=aPlayer.value,status=aStatus.value;if(!date||!name||!player)return notify('請完整填寫出席資料');attendance.push({date,name,player,status});save();renderAttendance();closeModal('attendanceModal');aName.value='';notify('出席紀錄已儲存')}
+renderSessions();renderPlayers();renderAttendance();
+</script>
+</body></html>
